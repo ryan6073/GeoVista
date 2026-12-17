@@ -1,0 +1,20 @@
+# GeoVista environment configuration
+#
+# Four separate conda environments. They pin different Python versions and
+# must be created one at a time. Do not pip-install this file.
+#
+# name            python     role                                              conda spec                         pip pins
+# vllm            3.10.20    vLLM inference and OpenAI-compatible serving      environment/vllm.yml               requirements/vllm.txt
+# venv            3.10.20    general scripts, data tooling, evaluation helpers environment/venv.yml               requirements/venv.txt
+# llama_factory   3.11.15    LLaMA-Factory supervised fine-tuning               environment/llama_factory.yml      requirements/llama_factory.txt
+# verl            3.12.0     verl GRPO reinforcement learning                   environment/verl.yml               requirements/verl.txt
+#
+# Recreate an environment (preferred; includes conda packages such as CUDA):
+#   conda env create -f environment/vllm.yml
+#   conda env create -f environment/venv.yml
+#   conda env create -f environment/llama_factory.yml
+#   conda env create -f environment/verl.yml
+#
+# llama_factory uses PyTorch cu121. verl uses PyTorch cu128 and a prebuilt flash-attn wheel.
+# Those indexes and URLs are already written into the matching yml and requirements file.
+# Local install paths and the conda prefix were removed before export.

@@ -50,32 +50,16 @@
 
 ### Installation
 
-我们提供两种环境配置方式。您可以选择传统的 Conda 方式，或者使用极速的 `uv` 工具栈进行部署。
+推理、通用脚本、监督微调和强化学习使用四个独立的 Conda 环境，Python 版本不同，需要分开创建。总览在 `requirements.txt`，完整规格在 `environment/`，对应的 pip 钉扎在 `requirements/`。
 
-**方式一：纯 Conda 部署 (传统且稳定)**
-```bash
-conda create -n geovista python=3.10 -y
-conda activate geovista
+| 环境 | Python | 用途 | 创建 |
+| --- | --- | --- | --- |
+| `vllm` | 3.10.20 | vLLM 推理 | `conda env create -f environment/vllm.yml` |
+| `venv` | 3.10.20 | 通用脚本与数据处理 | `conda env create -f environment/venv.yml` |
+| `llama_factory` | 3.11.15 | LLaMA-Factory 监督微调 | `conda env create -f environment/llama_factory.yml` |
+| `verl` | 3.12.0 | verl / GRPO 强化学习 | `conda env create -f environment/verl.yml` |
 
-# 安装核心依赖 (基于 vLLM, verl 与 LLaMA-Factory)
-pip install -r requirements.txt
-# 单独安装 flash-attn 以加速注意力计算
-pip install flash-attn --no-build-isolation
-
-```
-
-**方式二：纯 uv 部署 (极速构建，强烈推荐)**
-
-```bash
-# 如果尚未安装 uv，请先执行: pip install uv
-uv venv --python 3.10
-source .venv/bin/activate  # Windows 用户请使用 .venv\Scripts\activate
-
-# 使用 uv pip 进行极速依赖解析和安装
-uv pip install -r requirements.txt
-uv pip install flash-attn --no-build-isolation
-
-```
+`llama_factory` 使用 PyTorch cu121，`verl` 使用 PyTorch cu128，并安装了与该环境匹配的 `flash-attn` 预编译包。这些索引和安装地址已经写在对应的 yml 里。
 
 ### Pre-trained Models
 
